@@ -7,17 +7,18 @@
   "člani svetov ožjih delov občin (krajevne, vaške, četrtne skupnosti), kjer obstajajo"
  ],
  "municipalities": 212,
- "who_can_vote": "Državljani Slovenije in državljani drugih držav EU, ki so na dan glasovanja dopolnili 18 let in imajo v občini prijavljeno stalno prebivališče (državljani EU tudi z dovoljenjem/potrdilom in prijavljenim prebivališčem v Sloveniji). Voli se samo v občini stalnega prebivališča. Državljani držav zunaj EU od 2. 9. 2026 na lokalnih volitvah ne volijo več.",
+ "who_can_vote": "Državljani Slovenije in državljani drugih držav EU, ki so na dan glasovanja dopolnili 18 let in imajo v občini prijavljeno stalno prebivališče (državljani EU tudi z dovoljenjem/potrdilom in prijavljenim prebivališčem v Sloveniji). Voli se samo v občini stalnega prebivališča. Državljani držav zunaj EU od 2. 9. 2026 na lokalnih volitvah niso več volili.",
  "foreigners_change": {
   "law": "Zakon o spremembah Zakona o lokalnih volitvah (ZLV-M), Uradni list RS, št. 1389/2026 z dne 1. 9. 2026; DZ ga je sprejel 15. 6. 2026 (47 za, 32 proti) na predlog SDS, NSi, SLS, Fokus in Resni.ce. Odvzema volilno pravico na lokalnih volitvah državljanom tretjih držav z dovoljenjem za stalno prebivanje (pravica je veljala od 2002).",
   "in_force": "2026-09-02",
-  "court_status": "Poslanci GS, SD in Levice so 4. 9. 2026 vložili zahtevo za oceno ustavnosti. Ustavno sodišče je 10. 9. 2026 (6 : 2) zavrnilo začasno zadržanje, 13. 10. 2026 (5 : 2) pa še predlog za zadržanje iz pobude Christiana Moeja. Vsebinske odločitve do 27. 10. 2026 ni. Na posvetovalnem referendumu 11. 10. 2026 je po neuradnih izidih 55,2 % volivcev podprlo omejitev.",
+  "court_status": "Poslanci GS, SD in Levice so 4. 9. 2026 vložili zahtevo za oceno ustavnosti. Ustavno sodišče je 10. 9. 2026 (U-I-145/26, 6 : 2) zavrnilo začasno zadržanje, 13. 10. 2026 (5 : 2) pa še predlog za zadržanje iz pobude Christiana Moeja. Volitve so bile zato izvedene po novih pravilih. O ustavnosti novele sodišče do 4. 12. 2026 vsebinsko še ni odločilo. Na posvetovalnem referendumu 11. 10. 2026 je omejitev podprlo 55,23 % volivcev.",
   "src": "https://www.rtvslo.si/slovenija/ustavno-sodisce-ni-zadrzalo-sprememb-zakona-o-lokalnih-volitvah/793363",
   "src_more": [
    "https://pisrs.si/api/uradni-list/objava/u20261389.pdf",
    "https://tax-fin-lex.si/Home/Novica/37158",
    "https://www.gov.si/novice/2026-10-07-vlada-sprejela-mnenje-glede-pobude-za-oceno-ustavnosti-novele-zakona-o-lokalnih-volitvah/",
-   "https://volitve.dvk-rs.si/referendum-volilna-pravica-tujcev/"
+   "https://volitve.dvk-rs.si/referendum-volilna-pravica-tujcev/",
+   "https://www.us-rs.si/sl/zadeve-in-odlocitve/odlocitve/u-i-14526"
   ]
  },
  "how_to_vote": [
@@ -26,15 +27,15 @@
    "src": "https://www.gov.si/assets/ministrstva/MLSKRR/Direktorat-za-lokalno-samoupravo/Lokalne-volitve-2026/LV_2026_Odgovori-na-pogosta-vprasanja-o-lokalnih-volitvah_za-spletno-objavo.docx"
   },
   {
-   "point": "Predčasno glasovanje bo v tednu pred volitvami; DVK občinskim volilnim komisijam priporoča torek 10., sredo 11. in/ali četrtek 12. novembra, dneve določi vsaka občina.",
+   "point": "Predčasno glasovanje je bilo v tednu pred volitvami; DVK je občinskim volilnim komisijam priporočila torek 10., sredo 11. in/ali četrtek 12. novembra, dneve je določila vsaka občina.",
    "src": "https://tax-fin-lex.si/home/Novica/37078"
   },
   {
-   "point": "Po pošti lahko glasujejo volivci v priporu, zaporu, bolnišnici ali socialnovarstvenem zavodu ter invalidi; namero morajo sporočiti občinski volilni komisiji do 4. 11. 2026.",
+   "point": "Po pošti so lahko glasovali volivci v priporu, zaporu, bolnišnici ali socialnovarstvenem zavodu ter invalidi; namero so morali sporočiti občinski volilni komisiji do 4. 11. 2026.",
    "src": "https://tax-fin-lex.si/home/Novica/37078"
   },
   {
-   "point": "Bolni volivci, ki ne morejo na volišče, lahko glasovanje na domu sporočijo do 11. 11. 2026.",
+   "point": "Bolni volivci, ki niso mogli na volišče, so lahko glasovanje na domu sporočili do 11. 11. 2026.",
    "src": "https://tax-fin-lex.si/home/Novica/37078"
   },
   {
@@ -46,17 +47,17 @@
    "src": "https://www.gov.si/teme/lokalne-volitve/"
   },
   {
-   "point": "Volilna kampanja traja od 15. 10. do 13. 11. 2026 opolnoči, nato velja volilni molk.",
+   "point": "Volilna kampanja je trajala od 15. 10. do 13. 11. 2026 opolnoči, nato je veljal volilni molk.",
    "src": "https://tax-fin-lex.si/home/Novica/37078"
   }
  ],
  "facts": [
   {
-   "fact": "Redne lokalne volitve so na tretjo nedeljo v novembru; razpisal jih je predsednik DZ Zoran Stevanović, roki za volilna opravila tečejo od 7. 9. 2026.",
+   "fact": "Redne lokalne volitve so na tretjo nedeljo v novembru; razpisal jih je predsednik DZ Zoran Stevanović, roki za volilna opravila so tekli od 7. 9. 2026.",
    "src": "https://www.gov.si/teme/lokalne-volitve/"
   },
   {
-   "fact": "Kandidature za župane in svetnike so morale biti vložene do 15. 10., občinske volilne komisije jih potrdijo do 25. 10. in objavijo najpozneje 30. 10. 2026.",
+   "fact": "Kandidature za župane in svetnike so morale biti vložene do 15. 10., občinske volilne komisije so jih potrdile do 25. 10. in objavile najpozneje 30. 10. 2026.",
    "src": "https://tax-fin-lex.si/home/Novica/37078"
   },
   {
@@ -69,9 +70,303 @@
   }
  ],
  "src": [
+  "https://volitve.dvk-rs.si/lv2026",
+  "https://volitve.dvk-rs.si/lv2026/data/prvikrog/data.json",
+  "https://volitve.dvk-rs.si/lv2026/data/data.json",
+  "https://volitve.dvk-rs.si/lv2026/data/kand_stat.json",
+  "https://volitve.dvk-rs.si/lv2026/data/zgod_udel.json",
+  "https://www.dvk-rs.si/fileadmin/user_upload/Rokovnik_volilnih_opravil_LV_2026_2._krog.pdf",
+  "https://www.dvk-rs.si/novica/dvk-razpisala-drugi-krog-rednih-volitev-zupanj-in-zupanov/",
   "https://www.gov.si/teme/lokalne-volitve/",
   "https://tax-fin-lex.si/home/Novica/37078",
   "https://www.dvk-rs.si/fileadmin/user_upload/Rokovnik_volilnih_opravil_LV_2026.pdf",
   "https://n1info.si/novice/slovenija/volilna-pravila-pred-lokalnimi-volitvami-2026/"
- ]
+ ],
+ "researched_at": "2026-12-04",
+ "results": {
+  "status": "Izidi prvega kroga so po podatkih DVK končni. Izidi drugega kroga so neuradni (stanje DVK 1. 12. 2026, prešteto 99,99 %); občinske volilne komisije morajo akt o izidu sprejeti najpozneje 9. 12. 2026.",
+  "status_src": "https://www.dvk-rs.si/fileadmin/user_upload/Rokovnik_volilnih_opravil_LV_2026_2._krog.pdf",
+  "summary": "V 212 občinah smo izvolili župane in občinske svete. Dve tretjini županov sta kandidirali s podporo skupine volivcev, ne stranke. V Ljubljani je po 20 letih prišlo do menjave: Luka Mesec je v drugem krogu premagal Zorana Jankovića.",
+  "figures": [
+   {
+    "label": "Udeležba, prvi krog",
+    "value": "54,01 %",
+    "note": "865.884 od 1.603.196 volilnih upravičencev. Leta 2022 je bila 47,64 %, leta 2018 pa 51,18 %.",
+    "src": "https://volitve.dvk-rs.si/lv2026/data/prvikrog/data.json"
+   },
+   {
+    "label": "Udeležba, drugi krog",
+    "value": "47,30 %",
+    "note": "300.557 od 635.433 upravičencev v 45 občinah. Neuradno.",
+    "src": "https://volitve.dvk-rs.si/lv2026/data/data.json"
+   },
+   {
+    "label": "Izvoljeni v prvem krogu",
+    "value": "167 od 212",
+    "note": "Drugi krog je bil potreben v 45 občinah, od tega v 6 mestnih.",
+    "src": "https://volitve.dvk-rs.si/lv2026/data/prvikrog/data.json"
+   },
+   {
+    "label": "Županje",
+    "value": "36 od 212",
+    "note": "Za župana je kandidiralo 614 ljudi, od tega 123 žensk.",
+    "src": "https://volitve.dvk-rs.si/lv2026/data/kand_stat.json"
+   }
+  ],
+  "cities": [
+   {
+    "city": "Celje",
+    "mayor": "Matija Kovač",
+    "by": "Celjska neodvisna lista, Gibanje Svoboda, Levica, Lista Matije Kovača, SD",
+    "round": 1,
+    "pct": 64.77
+   },
+   {
+    "city": "Koper",
+    "mayor": "Aleš Bržan",
+    "by": "Lista Aleša Bržana",
+    "round": 2,
+    "pct": 65.11
+   },
+   {
+    "city": "Kranj",
+    "mayor": "Irena Dolenc",
+    "by": "NSi",
+    "round": 2,
+    "pct": 59.29
+   },
+   {
+    "city": "Krško",
+    "mayor": "Janez Kerin",
+    "by": "skupina volivcev",
+    "round": 1,
+    "pct": 56.14
+   },
+   {
+    "city": "Ljubljana",
+    "mayor": "Luka Mesec",
+    "by": "Levica",
+    "round": 2,
+    "pct": 51.46
+   },
+   {
+    "city": "Maribor",
+    "mayor": "Matevž Frangež",
+    "by": "Levica, Lista kolesarjev in pešcev, SD",
+    "round": 2,
+    "pct": 52.08
+   },
+   {
+    "city": "Murska Sobota",
+    "mayor": "Damjan Anželj",
+    "by": "SD",
+    "round": 1,
+    "pct": 65.22
+   },
+   {
+    "city": "Nova Gorica",
+    "mayor": "Bogdan Česnik",
+    "by": "skupina volivcev",
+    "round": 2,
+    "pct": 51.92
+   },
+   {
+    "city": "Novo mesto",
+    "mayor": "Gregor Macedoni",
+    "by": "skupina volivcev",
+    "round": 1,
+    "pct": 72.23
+   },
+   {
+    "city": "Ptuj",
+    "mayor": "Nuška Gajšek",
+    "by": "SD",
+    "round": 2,
+    "pct": 60.37
+   },
+   {
+    "city": "Slovenj Gradec",
+    "mayor": "Tilen Klugler",
+    "by": "skupina volivcev",
+    "round": 1,
+    "pct": null,
+    "note": "edini kandidat"
+   },
+   {
+    "city": "Velenje",
+    "mayor": "Peter Dermol",
+    "by": "SD in skupina volivcev",
+    "round": 1,
+    "pct": 62.79
+   }
+  ],
+  "cities_note": "Mestne občine po abecedi. Predlagatelj je zapisan tako, kot ga navaja DVK. Delež je iz kroga, v katerem je bil kandidat izvoljen; izidi drugega kroga so neuradni.",
+  "cities_src": [
+   "https://volitve.dvk-rs.si/lv2026",
+   "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/prihajajo-prvi-izidi-v-nekaterih-obcinah-so-ze-presteli-skoraj-vse-glasovnice/801622"
+  ],
+  "mayors_by": [
+   {
+    "by": "Skupine volivcev in samostojni kandidati",
+    "r1": 120,
+    "r2": 24
+   },
+   {
+    "by": "SDS",
+    "r1": 10,
+    "r2": 5
+   },
+   {
+    "by": "SD",
+    "r1": 8,
+    "r2": 3
+   },
+   {
+    "by": "Skupne kandidature več strank",
+    "r1": 8,
+    "r2": 3
+   },
+   {
+    "by": "Lokalne liste (10 različnih)",
+    "r1": 7,
+    "r2": 3
+   },
+   {
+    "by": "NSi",
+    "r1": 5,
+    "r2": 4
+   },
+   {
+    "by": "SLS",
+    "r1": 6,
+    "r2": 0
+   },
+   {
+    "by": "Demokrati",
+    "r1": 1,
+    "r2": 1
+   },
+   {
+    "by": "Gibanje Svoboda",
+    "r1": 1,
+    "r2": 1
+   },
+   {
+    "by": "Levica",
+    "r1": 0,
+    "r2": 1
+   },
+   {
+    "by": "Naša Notranjska",
+    "r1": 1,
+    "r2": 0
+   }
+  ],
+  "mayors_note": "Razvrščeno po številu županov, pri enakem številu po abecedi. Štetje DVK po predlagatelju kandidature; skupne kandidature več strank so šteta posebej, zato mediji za posamezne stranke navajajo tudi drugačne številke. Fokus in Resni.ca nimata župana.",
+  "mayors_src": "https://volitve.dvk-rs.si/lv2026/data/data.json",
+  "councils": [
+   {
+    "list": "Skupine volivcev in samostojni kandidati",
+    "votes": 257007,
+    "pct": 32.9
+   },
+   {
+    "list": "SDS",
+    "votes": 138036,
+    "pct": 17.67
+   },
+   {
+    "list": "Gibanje Svoboda",
+    "votes": 77976,
+    "pct": 9.98
+   },
+   {
+    "list": "SD",
+    "votes": 67477,
+    "pct": 8.64
+   },
+   {
+    "list": "NSi",
+    "votes": 41197,
+    "pct": 5.27
+   },
+   {
+    "list": "Levica",
+    "votes": 36046,
+    "pct": 4.61
+   },
+   {
+    "list": "SLS",
+    "votes": 26131,
+    "pct": 3.35
+   },
+   {
+    "list": "Demokrati",
+    "votes": 14208,
+    "pct": 1.82
+   },
+   {
+    "list": "Piratska stranka",
+    "votes": 9565,
+    "pct": 1.22
+   },
+   {
+    "list": "Resni.ca",
+    "votes": 4262,
+    "pct": 0.55
+   }
+  ],
+  "councils_note": "Glasovi za občinske svete v občinah s proporcionalnim sistemom, prvih deset po številu glasov. V občinske in mestne svete je bilo izvoljenih 1.196 žensk in 2.131 moških.",
+  "councils_src": "https://volitve.dvk-rs.si/lv2026/data/prvikrog/data.json",
+  "notable": [
+   {
+    "fact": "V Ljubljani je bil drugi krog prvič po 20 letih. Zoran Janković, župan od leta 2006, je v prvem krogu dobil 34,94 %, Luka Mesec 26,14 %; v drugem je Mesec zmagal s 46.995 glasovi proti 44.333 (51,46 % proti 48,54 %). Udeležba v Ljubljani je bila v prvem krogu 55,13 %, leta 2022 pa 39,98 %.",
+    "src": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/prihajajo-prvi-izidi-v-nekaterih-obcinah-so-ze-presteli-skoraj-vse-glasovnice/801622"
+   },
+   {
+    "fact": "V devetih občinah je v drugem krogu zmagal kandidat, ki je bil v prvem krogu drugi: Grad, Izola, Kranj, Litija, Ljubljana, Moravske Toplice, Nova Gorica, Radovljica in Šempeter-Vrtojba.",
+    "src": "https://volitve.dvk-rs.si/lv2026"
+   },
+   {
+    "fact": "Najtesnejši izidi drugega kroga: Grad 66 glasov razlike, Bovec 84, Kobarid 89, Radovljica 89, Črenšovci 91.",
+    "src": "https://volitve.dvk-rs.si/lv2026"
+   },
+   {
+    "fact": "V 45 občinah je bil na glasovnici en sam županski kandidat.",
+    "src": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/v-45-obcinah-se-bodo-na-volisca-odpravili-se-enkrat-v-ljubljani-po-20-letih-drugi-krog/800084"
+   },
+   {
+    "fact": "Najvišja udeležba v prvem krogu je bila v Solčavi (82,67 %), najnižja v Cankovi (36,36 %).",
+    "src": "https://volitve.dvk-rs.si/lv2026"
+   },
+   {
+    "fact": "V drugem krogu je bilo eno ljubljansko volišče zaradi izlitja vode zaprto med 16.25 in 17.20; glasovanje so tam podaljšali do 19.55, zato so bili prvi izidi po državi objavljeni pol ure pozneje.",
+    "src": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/prihajajo-prvi-izidi-v-nekaterih-obcinah-so-ze-presteli-skoraj-vse-glasovnice/801622"
+   },
+   {
+    "fact": "Občinska volilna komisija Radenci je pred prvim krogom delno razveljavila predčasno glasovanje za občinski svet zaradi nepravilnosti pri razdeljevanju glasovnic; glasovanje za župana ni bilo razveljavljeno.",
+    "src": "https://n1info.si/novice/slovenija/slovenija-izbira-nove-zupane-lokalne-volitve-spremljamo-v-zivo"
+   }
+  ],
+  "next": [
+   {
+    "fact": "Občinske volilne komisije najpozneje 9. 12. 2026 sprejmejo akt o izidu drugega kroga, ga objavijo v uradnem glasilu občine in pošljejo DVK.",
+    "src": "https://www.dvk-rs.si/fileadmin/user_upload/Rokovnik_volilnih_opravil_LV_2026_2._krog.pdf"
+   },
+   {
+    "fact": "Konstitutivna seja Mestnega sveta Mestne občine Ljubljana bo 21. 12. 2026; takrat bo Luka Mesec prevzel županske posle. Ker funkciji župana in poslanca nista združljivi, ga bo v Državnem zboru nadomestil Dan Juvan (Levica).",
+    "src": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/mestne-obcine/ljubljana/mesec-in-jankovic-bosta-do-primopredaje-delala-skupaj/802130",
+    "src_more": [
+     "https://vecer.com/slovenija/dan-juvan-luka-mesec-poslanec-drzavni-zbor-mandat-10501327"
+    ]
+   }
+  ],
+  "unverified": [
+   "Uradni izidi drugega kroga: akti o izidu so predvideni do 9. 12. 2026.",
+   "Pritožb, ponovnih štetij ali razveljavitev po volitvah v virih nismo našli; to ne pomeni, da jih ni.",
+   "Drugo mesto v Krškem: DVK navaja Dušana Šiška (17,20 %), RTV je na volilni večer navedel Tajano Dvoršek (17,22 %). Zmagovalec ni sporen.",
+   "Ljubljana: stran Mestne občine Ljubljana navaja 51,45 % in 48,55 %, DVK in RTV 51,46 % in 48,54 %.",
+   "Števila svetniških mest po strankah ne navajamo: seštevek po listah v podatkih DVK (3.276) se ne ujema s številom izvoljenih članov svetov (3.327)."
+  ]
+ }
 }

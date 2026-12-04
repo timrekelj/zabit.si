@@ -1,103 +1,191 @@
 ---
 import Base from '../layouts/Base.astro';
-import RefCard from '../components/RefCard.astro';
-import { latest, upcoming } from '../data/referendumi';
+import Ballot from '../components/Ballot.astro';
+import ResultBar from '../components/ResultBar.astro';
+import { latest, upcoming, typeLabel, isUnofficial, host } from '../data/referendumi';
+import { dzNow, roleLabels, log } from '../data/content';
 import kompas from '../data/kompas.json';
 import lokalne from '../data/lokalne-2026.json';
-import { fmtDate } from '../data/site';
+import { site, fmtDate, fmtDay } from '../data/site';
 
 const lead = upcoming[0] ?? latest[0];
-const more = [...upcoming.slice(1), ...latest.filter((r) => r !== lead)].slice(0, 3);
-const numbers = [
-  ['90', 'poslancev v Državnem zboru'],
-  ['46', 'glasov za večino'],
-  ['4 %', 'volilni prag'],
-  ['40.000', 'podpisov za referendum'],
-  ['212', 'občin'],
-];
+const rest = latest.filter((r) => r !== lead);
+const sample = kompas.statements[0];
+const roles = (['koalicija', 'podpora', 'nepovezani', 'opozicija', 'ns'] as const).map((role) => {
+  const groups = dzNow.groups.filter((g) => g.role === role);
+  return { role, groups, seats: groups.reduce((a, g) => a + g.seats, 0) };
+}).filter((r) => r.seats > 0);
 const guides = [
-  ['/kako-deluje/', 'Kdo v Sloveniji kaj odloča', 'Devet ustanov, kaj delajo in česa ne morejo. Z igro, v kateri pelješ zakon skozi parlament.'],
+  ['/kako-deluje/', 'Kdo v Sloveniji kaj odloča', 'Devet ustanov: kaj delajo in česa ne morejo. Z igro, v kateri pelješ zakon skozi parlament.'],
   ['/koalicija/', 'Sestavi koalicijo', 'Pravi volilni izidi od 2014 do 2026. Poskusi zbrati 46 glasov.'],
   ['/vlade/', 'Kako se končajo vlade', 'Vse vlade od leta 1990 in razlog, zakaj se je končala vsaka.'],
   ['/slovar/', 'Slovar političnih izrazov', 'Interpelacija, rebalans, zavrnitveni kvorum in drugi pojmi iz poročil.'],
 ];
+const res = lokalne.results;
 ---
 <Base>
-  <section class="section front">
-    <div class="wrap grid">
-      <div class="lead">
-        <p class="label">Aktualno</p>
-        <a class="feature" href="/lokalne-volitve-2026/">
-          <p class="label">Volitve · {fmtDate(lokalne.round1)}</p>
-          <h2>Lokalne volitve 2026</h2>
-          <p class="small">Župani in občinski svetniki v {lokalne.municipalities} občinah. Kdo lahko voli, kaj je novega in kako glasovati predčasno ali po pošti.</p>
-        </a>
-        {lead && <RefCard r={lead} big />}
+  <div class="wrap page">
+    <section class="lead">
+      <div class="lead-txt">
+        <p class="kicker">{typeLabel(lead)} · {fmtDay(lead.date)}{!lead.result && <> · <span data-day={lead.date}></span></>}</p>
+        <h1><a href={`/referendumi/${lead.slug}/`}>{lead.title}</a></h1>
+        {lead.result ? (
+          <div class="lead-res">
+            <ResultBar yes={lead.result.yes} no={lead.result.no} />
+            <p>{lead.result.outcome}{isUnofficial(lead) && ' Izid je neuraden.'}</p>
+          </div>
+        ) : (
+          <p class="lede">{lead.summary ?? lead.what[0]}</p>
+        )}
+        <p class="acts">
+          <a class="btn go" href={`/referendumi/${lead.slug}/`}>{lead.result ? 'Izid in ozadje' : 'Argumenti obeh strani'}</a>
+          {!lead.result && lead.voting && <a class="more" href={`/referendumi/${lead.slug}/#glasovanje`}>Kje in kdaj glasujem</a>}
+        </p>
       </div>
-      <div class="rest">
-        {more.length > 0 && <div class="more">{more.map((r) => <RefCard r={r} />)}</div>}
-        <a class="small all" href="/referendumi/">Vsi referendumi in arhiv</a>
-      </div>
+      <Ballot question={lead.question} />
+    </section>
 
-      <aside class="side">
-        <div class="kompas">
-          <p class="label">Volilni kompas</p>
-          <h2>Kateri stranki si najbližje?</h2>
-          <p>{kompas.statements.length} trditev, primerjanih s programi vseh strank v Državnem zboru za volitve 2026. Pri vsaki vidiš citat iz programa.</p>
-          <a class="btn arrow" href="/kompas/">Reši kompas</a>
+    {res && (
+      <section class="block">
+        <div class="block-head"><h2>Lokalne volitve 2026</h2><a class="more" href="/lokalne-volitve-2026/">Izidi in pravila</a></div>
+        <div class="split">
+          <p class="big">{res.summary}</p>
+          <dl class="figs one">
+            {res.figures.slice(0, 3).map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          </dl>
         </div>
-        <dl class="numbers">
-          <p class="label">Slovenija v številkah</p>
-          {numbers.map(([n, l]) => <div><dt class="num">{n}</dt><dd>{l}</dd></div>)}
-        </dl>
-      </aside>
-    </div>
-  </section>
+      </section>
+    )}
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head"><h2>Razlage</h2><span class="label">Osnove, ki jih potrebuje vsak volivec</span></div>
-      <div class="guides">
-        {guides.map(([href, t, d]) => (
-          <a href={href}><h3>{t}</h3><p class="small">{d}</p></a>
+    <section class="block">
+      <div class="block-head"><h2>Zadnji referendumi</h2><a class="more" href="/referendumi/">Vsi referendumi</a></div>
+      <ul class="results">
+        {rest.map((r) => r.result && (
+          <li>
+            <a href={`/referendumi/${r.slug}/`}>
+              <span class="when muted">{fmtDate(r.date)}</span>
+              <span class="what"><strong>{r.title}</strong><span class="small">{r.result.outcome}</span></span>
+              <span class="bar"><ResultBar yes={r.result.yes} no={r.result.no} compact /></span>
+            </a>
+          </li>
         ))}
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Kdo vlada</h2><a class="more" href="/koalicija/">Sestavi svojo koalicijo</a></div>
+      <div class="dz">
+        <div class="strip" role="img" aria-label="Sedeži v Državnem zboru po vlogi">
+          {dzNow.groups.map((g) => <i class={g.role} style={`flex:${g.seats}`} title={`${g.short}: ${g.seats}`}></i>)}
+          <b class="maj" style={`left:${(46 / 90) * 100}%`}><span>46 za večino</span></b>
+        </div>
+        <dl class="roles">
+          {roles.map((r) => (
+            <div>
+              <dt><i class={r.role}></i>{roleLabels[r.role]} <strong>{r.seats}</strong></dt>
+              <dd>{r.groups.map((g) => `${g.short} ${g.seats}`).join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="small measure">{dzNow.note} <a href={dzNow.src} target="_blank" rel="noopener">Vir</a>. Stanje {fmtDate(dzNow.asOf)}.</p>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Zadnji dogodki</h2><a class="more" href="/vlade/#dnevnik">Vsi dogodki</a></div>
+      <ol class="log">
+        {log.slice(0, 5).map((e) => (
+          <li>
+            <span class="d">{fmtDate(e.date)}</span>
+            <span><span class="t">{e.text}</span> <a class="src" href={e.src} target="_blank" rel="noopener">{host(e.src)}</a></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Volilni kompas</h2><span class="small">{kompas.statements.length} trditev · {kompas.parties.length} strank · približno 4 minute</span></div>
+      <div class="kompas">
+        <div>
+          <p class="kicker">Prva trditev · {sample.topic}</p>
+          <p class="stmt">{sample.t}</p>
+        </div>
+        <div>
+          <p>Povej, ali se strinjaš. Tvoje odgovore primerjamo s programi vseh strank v Državnem zboru in pri vsaki trditvi pokažemo, kaj točno piše v programu.</p>
+          <a class="btn go" href="/kompas/">Reši kompas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Razlage</h2></div>
+      <ul class="guides">
+        {guides.map(([href, t, d]) => (
+          <li><a href={href}><h3>{t}</h3><p class="small">{d}</p></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="small upd">Vsebina preverjena in posodobljena {fmtDate(site.updated)}. <a href="/o-nas/">Kako delamo</a></p>
+  </div>
 </Base>
 
 <style>
-  .front { padding-top: 36px; }
-  .grid { display: grid; grid-template-columns: 1fr 340px; grid-template-areas: 'lead side' 'rest side'; column-gap: 56px; align-items: start; }
-  .lead { grid-area: lead; }
-  .rest { grid-area: rest; }
-  .side { grid-area: side; }
-  .lead > .label { margin-bottom: 10px; }
-  .feature { display: block; text-decoration: none; background: var(--paper-deep); border-radius: 6px; padding: 20px 22px; margin-bottom: 8px; }
-  .feature h2 { margin: 6px 0 8px; }
-  .feature:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .feature .small { margin: 0; }
-  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 28px; margin-top: 12px; }
-  .all { display: inline-block; margin-top: 18px; font-weight: 600; color: var(--ink); }
-  .side { display: grid; gap: 36px; }
-  .kompas { background: var(--ink); color: var(--paper); padding: 26px; border-radius: 6px; }
-  .kompas .label { color: #b7b1a4; }
-  .kompas h2 { font-size: 1.9rem; margin: 8px 0 12px; }
-  .kompas p:not(.label) { color: #d9d4c8; font-size: 15px; }
-  .kompas .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .numbers { margin: 0; }
-  .numbers .label { border-bottom: 1px solid var(--ink); padding-bottom: 8px; margin-bottom: 0; }
-  .numbers div { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
-  .numbers dt { font-family: var(--serif); font-size: 1.5rem; }
-  .numbers dd { margin: 0; font-size: 15px; color: var(--ink-2); }
-  .guides { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .guides a { text-decoration: none; border-top: 1px solid var(--ink); padding-top: 14px; }
-  .guides a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .guides h3 { margin-bottom: 8px; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .lead h1 a { text-decoration: none; }
+  .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.1em; }
+  .lead-res { margin-top: 28px; max-width: 34rem; }
+  .lead-res p { margin-top: 14px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 28px 0 0; }
+
+  .big { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.35; letter-spacing: -0.012em; font-weight: 500; margin: 0; max-width: 34rem; }
+  .figs.one { grid-template-columns: 1fr; border-top: 1px solid var(--ink); }
+  .figs.one > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; }
+  .figs.one dd { font-size: 1.35rem; margin: 0; }
+
+  .results { list-style: none; margin: -24px 0 0; padding: 0; }
+  .results a { display: grid; grid-template-columns: 150px minmax(0, 1fr) 300px; gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .results a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  .results .when { font-size: 14px; }
+  .results .what strong { display: block; font-size: 1.1rem; letter-spacing: -0.012em; line-height: 1.25; }
+  .results .what .small { display: block; margin-top: 2px; }
+
+  .strip { position: relative; display: flex; gap: 2px; height: 36px; margin: 34px 0 18px; }
+  .strip i, .roles i { background: var(--ink); }
+  .strip i.podpora, .roles i.podpora { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, var(--bg) 2px 5px); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .strip i.opozicija, .roles i.opozicija { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .strip i.ns, .roles i.ns { background: var(--rule); }
+  .strip i.nepovezani, .roles i.nepovezani { background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, var(--bg) 1.5px 5px); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .maj { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--ink); outline: 2px solid var(--bg); }
+  .maj span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 650; padding-bottom: 2px; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 32px; margin: 0 0 20px; }
+  .roles dt { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .roles dt i { width: 14px; height: 14px; flex: none; }
+  .roles dt strong { color: var(--ink); font-size: 1.15rem; font-weight: 750; margin-left: auto; }
+  .roles dd { margin: 4px 0 0; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 6px; }
+
+  .log { list-style: none; margin: -24px 0 0; padding: 0; }
+  .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .log .d { font-size: 14px; color: var(--ink-3); padding-top: 2px; }
+  .log li > span:last-child { max-width: 46rem; }
+
+  .kompas { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .stmt { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 0; text-wrap: balance; }
+  .kompas p { max-width: 30rem; }
+  .kompas .btn { margin-top: 8px; }
+
+  .guides { list-style: none; margin: -24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
+  .guides a { display: block; height: 100%; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .guides a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  .guides h3 { margin-bottom: 4px; }
+  .guides h3::after { content: ' →'; font-weight: 400; }
+  .guides p { margin: 0; max-width: 30rem; }
+  .upd { margin-top: 56px; }
+
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr; grid-template-areas: 'lead' 'side' 'rest'; row-gap: 32px; }
-    .section-head .label { display: none; }
-    .guides { grid-template-columns: 1fr 1fr; }
+    .lead, .kompas { grid-template-columns: 1fr; gap: 32px; }
+    .results a { grid-template-columns: 1fr; gap: 8px; }
+    .log li { grid-template-columns: 1fr; gap: 2px; }
+    .guides { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .guides { grid-template-columns: 1fr; } }
 </style>

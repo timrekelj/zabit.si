@@ -1,0 +1,29 @@
+---
+// One bar, two answers. The tick marks 50 %.
+import { pct } from '../data/referendumi';
+interface Props { yes: number; no: number; compact?: boolean }
+const { yes, no, compact = false } = Astro.props;
+---
+<div class:list={['rb', { compact }]}>
+  <div class="nums">
+    <span class="za"><b>ZA</b> {pct(yes)}</span>
+    <span class="proti">{pct(no)} <b>PROTI</b></span>
+  </div>
+  <div class="bar" role="img" aria-label={`Za ${pct(yes)}, proti ${pct(no)}`}>
+    <i class="a" style={`width:${yes}%`}></i><i class="b"></i>
+  </div>
+</div>
+<style>
+  .nums { display: flex; justify-content: space-between; gap: 12px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
+  .nums b { font-size: 13px; letter-spacing: 0; font-weight: 700; }
+  .za { color: var(--za); }
+  .proti { color: var(--proti); }
+  .bar { position: relative; display: flex; height: 14px; gap: 2px; }
+  .bar::after { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .a { background: var(--za); }
+  .b { background: var(--proti); flex: 1; }
+  .compact .nums { font-size: 15px; letter-spacing: 0; margin-bottom: 5px; }
+  .compact .nums b { font-size: 12px; }
+  .compact .bar { height: 8px; }
+  .compact .bar::after { top: -3px; bottom: -3px; }
+</style>

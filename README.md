@@ -12,8 +12,9 @@ npm run build   # output in dist/
 
 | What | File |
 |---|---|
-| Masthead "posodobljeno" date, navigation | `src/data/site.ts` |
-| Institutions, election seat counts, governments, glossary | `src/data/content.ts` |
+| "Posodobljeno" date, navigation | `src/data/site.ts` |
+| Institutions, election seat counts, governments, glossary, current seats, event log | `src/data/content.ts` |
+| Local elections 2026 and results | `src/data/lokalne-2026.json` |
 | Referendums (latest, upcoming, archive) | `src/data/referendumi.json` |
 | Volilni kompas statements and party positions | `src/data/kompas.json` (generated) |
 

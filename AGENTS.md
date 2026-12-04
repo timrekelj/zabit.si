@@ -26,16 +26,19 @@ There are no tests. A clean `npm run build` is the minimum check.
 ## Layout
 
 ```
-src/layouts/Base.astro        masthead, nav, footer
+src/layouts/Base.astro        header, nav, footer, relative-day script
 src/styles/global.css         design tokens and shared classes
-src/components/RefCard.astro  referendum teaser card
+src/components/Ballot.astro   the ballot question box
+src/components/ResultBar.astro  ZA/PROTI result bar
+src/components/RefCard.astro  referendum teaser row
 src/pages/                    one file per page; referendumi/[slug].astro per referendum
 src/data/site.ts              site name, tagline, nav, `updated` date
-src/data/content.ts           institutions, election seat counts, governments, glossary
+src/data/content.ts           institutions, election seat counts, governments, glossary,
+                              `dzNow` (current seats by role) and `log` (dated events)
 src/data/referendumi.json     referendums (latest, upcoming, archive, notes)
 src/data/referendumi.ts       types and helpers for the above
 src/data/kompas.json          GENERATED, do not edit by hand
-src/data/lokalne-2026.json    local elections 15 November 2026
+src/data/lokalne-2026.json    local elections 15 and 29 November 2026, with `results`
 data/kompas-2022/             coded party positions (source of truth for the kompas)
 scripts/build-kompas.mjs      builds src/data/kompas.json from data/kompas-*/
 ```
@@ -63,27 +66,55 @@ scripts/build-kompas.mjs      builds src/data/kompas.json from data/kompas-*/
 
 - Bump `updated` in `src/data/site.ts` whenever content changes.
 - **Referendums:** edit `src/data/referendumi.json`. Keep `title` short and plain
-  (the full official name goes in `full_title`). When DVK publishes final results,
-  update the numbers and remove the `neuradni` status.
+  (the full official name goes in `full_title`). An upcoming referendum also has
+  `summary` (home page lede), `voting` (how and when to vote) and `after_note`.
+  After the vote: fill `result` (status starting with `neuradni` until DVK publishes the
+  final result), write `aftermath`, drop `voting`, rewrite `summary` in the past tense,
+  move the entry from `upcoming` to the front of `latest` and add a row to `archive`.
+- **What happened lately:** add a dated, sourced entry to `log` in `src/data/content.ts`
+  (newest first) and keep `dzNow` in sync with the seat counts on dz-rs.si.
 - **Kompas:** add or edit `data/kompas-<year>/<party>/positions.json`, then run
   `node scripts/build-kompas.mjs data/kompas-<year>`. Topic labels and the one-line
   context per statement live in `statements.json` (`topic`, `ctx`, `src`); the 2022 set
   uses fallbacks in the script. The live kompas is built from `data/kompas-2026`.
   `data/kompas-2022` is kept as an archive.
 - **Elections, governments:** `src/data/content.ts`. Research notes with sources for the
-  2026 election, government and local elections are in `data/elections-2026-research.json`.
+  2026 election, government and local elections are in `data/elections-2026-research.json`;
+  the December 2026 update is in `data/research-2026-12/`.
 - **Local elections:** `src/data/lokalne-2026.json`, page `src/pages/lokalne-volitve-2026.astro`.
+  Second-round results are unofficial until the municipal commissions adopt them
+  (deadline 9 December 2026); update `results.status` then.
 
 ## Design conventions
 
-- Editorial, newspaper-like: warm paper (`--paper`), ink text, thin rules. No drop
-  shadows, gradients, emoji icons or decorative colour.
-- Use the tokens in `global.css` (`--ink*`, `--rule`, `--yes`/`--no` only for ZA/PROTI).
-- Headings and quotes in `var(--serif)`, UI and labels in `var(--sans)`; small caps-style
-  labels use the `.label` class.
+Three rules carry the whole design. Keep them.
+
+1. **One typeface for our own words.** Schibsted Grotesk for everything: headings (bold,
+   tight tracking), body, labels, numbers.
+2. **Serif means a quote.** Newsreader (`.quote`, the ballot box) is used only for other
+   people's words: the ballot question, party programmes, campaign arguments. Never use
+   it for our own copy or for decoration.
+3. **Colour means a ballot answer.** `--za` (blue) and `--proti` (orange) are the only
+   colours, used only for ZA/PROTI (and agree/disagree in the kompas). They are not
+   green and red on purpose: neither answer should read as good or bad. Everything else
+   is ink on white. No party colours, ever.
+
+Also:
+
+- Square corners, hairline rules, a 2px ink rule above each block (`.block-head`). No
+  rounded cards, pills, shadows, gradients, emoji, icons or tinted panels.
+- No uppercase letter-spaced labels. Small labels are `.kicker` (sentence case).
+- Stances use `.tag.za` / `.tag.proti` / `.tag.none` (a square plus a word).
+- Use the shared classes in `global.css` (`.page`, `.page-head`, `.lede`, `.block`,
+  `.block-head`, `.split`, `.rows`, `.figs`, `table.data`, `.links`, `.src`) before
+  writing page CSS.
+- Data displays must stay honest: bars start at zero, the result bar marks 50 %.
+- Numbers: do not enable tabular figures (they space out decimals in this font).
 - Write copy in plain, friendly Slovenian for all ages. Avoid em dashes in copy.
 
 ## Git
 
 - Default branch is `master`. Don't commit or push unless asked.
 - `node_modules/` and `dist/` are ignored.
+- Pushing to GitHub does not deploy. The site is served through Cloudflare and is
+  deployed separately.

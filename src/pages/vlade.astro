@@ -1,65 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
-import { governments, endings } from '../data/content';
+import { governments, endings, log } from '../data/content';
+import { fmtDate } from '../data/site';
+import { host } from '../data/referendumi';
 const tally = Object.entries(endings)
   .map(([k, label]) => ({ k, label, n: governments.filter((g) => g[2] === k).length }))
   .filter((t) => t.n && t.k !== 'cur');
+const rows = [...governments].reverse();
 ---
 <Base title="Vlade od 1990" description="Vse slovenske vlade od leta 1990 in kako se je končala vsaka.">
-  <section class="section">
-    <div class="wrap">
-      <p class="label">Zgodovina</p>
+  <div class="wrap page">
+    <header class="page-head">
+      <p class="kicker">Zgodovina</p>
       <h1>Kako se končajo vlade</h1>
-      <p class="dek narrow">Vsaka vlada od prvih demokratičnih volitev leta 1990 in razlog, zakaj se je končala. Vir za leto 2026: Državni zbor, gov.si.</p>
+      <p class="lede">Vsaka vlada od prvih demokratičnih volitev leta 1990 in razlog, zakaj se je končala. Z volitvami se jih je končalo {tally.find((t) => t.k === 'vol')?.n} od {governments.length - 1}.</p>
+    </header>
 
-      <dl class="tally">
-        {tally.map((t) => <div><dt class="label">{t.label}</dt><dd class="num">{t.n}</dd></div>)}
-      </dl>
+    <dl class="figs">
+      {tally.map((t) => <div><dt>{t.label}</dt><dd>{t.n}</dd></div>)}
+    </dl>
 
+    <section class="block">
+      <div class="block-head"><h2>Vse vlade</h2><span class="small">Od najnovejše</span></div>
       <ol class="tl">
-        {governments.map(([yr, who, end, note]) => (
-          <li>
-            <span class="yr num">{yr}</span>
-            <span><strong>{who}</strong><br /><span class="small">{note}</span></span>
-            <span class={`pill ${end === 'cur' ? 'yes' : end === 'vol' || end === 'ods' ? 'neutral' : 'no'}`}>{endings[end]}</span>
+        {rows.map(([yr, who, end, note]) => (
+          <li class:list={{ cur: end === 'cur' }}>
+            <span class="yr">{yr}</span>
+            <span class="who"><strong>{who}</strong><span class="small">{note}</span></span>
+            <span class="end">{endings[end]}</span>
           </li>
         ))}
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap pattern">
-      <div>
-        <p class="label">Vzorec</p>
-        <h2>Nova stranka na vrhu</h2>
-        <p class="narrow">Na volitvah 2011, 2014, 2018 in 2022 je prvo mesto ali mandat za sestavo vlade dobila stranka, ki na prejšnjih parlamentarnih volitvah ni kandidirala: Pozitivna Slovenija, SMC, LMŠ in Gibanje Svoboda. Na volitvah 2026 se je vzorec prekinil: prvo mesto je ohranila Svoboda, vlado pa je sestavil Janez Janša.</p>
-      </div>
-      <ol class="faces">
-        <li><span class="num">2011</span> Pozitivna Slovenija</li>
-        <li><span class="num">2014</span> Stranka Mira Cerarja</li>
-        <li><span class="num">2018</span> Lista Marjana Šarca</li>
-        <li><span class="num">2022</span> Gibanje Svoboda</li>
+    <section class="block" id="dnevnik">
+      <div class="block-head"><h2>Zadnji dogodki</h2><span class="small">Državni zbor, vlada, sodišča</span></div>
+      <ol class="log">
+        {log.map((e) => (
+          <li>
+            <span class="d">{fmtDate(e.date)}</span>
+            <span><span class="t">{e.text}</span> <a class="src" href={e.src} target="_blank" rel="noopener">{host(e.src)}</a>{e.href && <> <a class="more" href={e.href}>Več</a></>}</span>
+          </li>
+        ))}
       </ol>
-    </div>
-  </section>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Vzorec: nova stranka na vrhu</h2></div>
+      <div class="split">
+        <p class="measure">Na volitvah 2011, 2014, 2018 in 2022 je prvo mesto ali mandat za sestavo vlade dobila stranka, ki na prejšnjih parlamentarnih volitvah ni kandidirala. Na volitvah 2026 se je vzorec prekinil: prvo mesto je ohranila Svoboda, vlado pa je sestavil Janez Janša.</p>
+        <ol class="rows faces">
+          <li><span>2011</span> Pozitivna Slovenija</li>
+          <li><span>2014</span> Stranka Mira Cerarja</li>
+          <li><span>2018</span> Lista Marjana Šarca</li>
+          <li><span>2022</span> Gibanje Svoboda</li>
+        </ol>
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin: 36px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
-  .tally div { padding: 14px 16px 14px 0; }
-  .tally dd { margin: 4px 0 0; font-family: var(--serif); font-size: 40px; line-height: 1; }
-  .tl { list-style: none; margin: 0; padding: 0; }
-  .tl li { display: grid; grid-template-columns: 120px 1fr auto; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .yr { font-family: var(--serif); font-size: 1.15rem; }
-  .pattern { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-  .pattern h2 { margin-bottom: 14px; }
-  .faces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-  .faces li { font-family: var(--serif); font-size: 1.35rem; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .faces span { font-family: var(--sans); font-size: 14px; color: var(--ink-3); display: inline-block; width: 56px; }
+  .tl, .log { list-style: none; margin: -24px 0 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 130px minmax(0, 1fr) 220px; gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .yr { font-weight: 700; letter-spacing: -0.01em; }
+  .who strong { display: block; font-size: 1.1rem; letter-spacing: -0.012em; }
+  .who .small { display: block; margin-top: 2px; max-width: 40rem; }
+  .end { font-size: 14px; font-weight: 650; text-align: right; }
+  .cur .end { background: var(--ink); color: var(--bg); padding: 2px 8px; justify-self: end; }
+  .log li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .log .d { font-weight: 650; font-size: 15px; }
+  .log li > span:last-child { max-width: 46rem; }
+  .faces { margin-top: 0; }
+  .faces li { font-weight: 650; padding: 10px 0; }
+  .faces span { display: inline-block; width: 64px; font-weight: 400; color: var(--ink-3); }
   @media (max-width: 720px) {
-    .tl li { grid-template-columns: 1fr auto; }
-    .tl li > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
-    .pattern { grid-template-columns: 1fr; }
+    .tl li { grid-template-columns: 1fr auto; gap: 4px 16px; }
+    .tl .who { grid-column: 1 / -1; grid-row: 2; }
+    .log li { grid-template-columns: 1fr; gap: 2px; }
   }
 </style>

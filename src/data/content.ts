@@ -55,9 +55,40 @@ export const elections = {
   },
   '2026': {
     parties: [['Svoboda', 'Gibanje Svoboda', 29], ['SDS', 'Slovenska demokratska stranka', 28], ['NSi-SLS-Fokus', 'Nova Slovenija, Slovenska ljudska stranka, Fokus Marka Lotriča', 9], ['SD', 'Socialni demokrati', 6], ['Demokrati', 'Demokrati. Anžeta Logarja', 6], ['Levica-Vesna', 'Levica in Vesna', 5], ['Resni.ca', 'Državljansko gibanje Resni.ca', 5], ['NS', 'Poslanca narodnih skupnosti', 2]],
-    truth: 'Predsednica republike v prvem krogu ni predlagala mandatarja, ker nihče ni imel vidne večine. V drugem krogu so Janeza Janšo predlagali poslanci SDS, NSi-SLS-Fokus, Demokratov in Resni.ce; Državni zbor ga je 22. maja 2026 izvolil s 51 glasovi. Vlado sestavljajo SDS, NSi-SLS-Fokus in Demokrati (43 poslancev), Resni.ca jo podpira od zunaj, njen predsednik pa je predsednik Državnega zbora. Stranka z največ sedeži (Svoboda) je v opoziciji.',
+    truth: 'Predsednica republike v prvem krogu ni predlagala mandatarja, ker nihče ni imel vidne večine. V drugem krogu so Janeza Janšo predlagali poslanci SDS, NSi-SLS-Fokus, Demokratov in Resni.ce; Državni zbor ga je 22. maja 2026 izvolil s 51 glasovi. Vlado sestavljajo SDS, NSi-SLS-Fokus in Demokrati (43 poslancev), Resni.ca jo podpira od zunaj, njen predsednik pa je predsednik Državnega zbora. Stranka z največ sedeži (Svoboda) je v opoziciji. Novembra 2026 sta dva poslanca izstopila iz poslanske skupine Resni.ca, ki ima zdaj tri člane.',
   },
 } as const;
+
+// Who governs right now. Roles, not party colours: coalition, outside support, opposition.
+export const roleLabels = { koalicija: 'Koalicija', podpora: 'Podpora od zunaj', opozicija: 'Opozicija', nepovezani: 'Nepovezana poslanca', ns: 'Narodni skupnosti' } as const;
+export const dzNow: { asOf: string; note: string; src: string; groups: { short: string; seats: number; role: keyof typeof roleLabels }[] } = {
+  asOf: '2026-12-04',
+  note: 'Vlado Janeza Janše (imenovana 4. junija 2026) sestavljajo SDS, NSi-SLS-Fokus in Demokrati. Resni.ca je mandatarja podprla, v vladi pa ni. Katja Kokot in Aleksander Štorek sta 19. novembra 2026 izstopila iz poslanske skupine Resni.ca in delujeta kot nepovezana poslanca.',
+  src: 'https://www.dz-rs.si/wps/portal/Home/pos/ps',
+  groups: [
+    { short: 'SDS', seats: 28, role: 'koalicija' },
+    { short: 'NSi-SLS-Fokus', seats: 9, role: 'koalicija' },
+    { short: 'Demokrati', seats: 6, role: 'koalicija' },
+    { short: 'Resni.ca', seats: 3, role: 'podpora' },
+    { short: 'Kokot, Štorek', seats: 2, role: 'nepovezani' },
+    { short: 'Svoboda', seats: 29, role: 'opozicija' },
+    { short: 'SD', seats: 6, role: 'opozicija' },
+    { short: 'Levica', seats: 5, role: 'opozicija' },
+    { short: 'italijanska in madžarska', seats: 2, role: 'ns' },
+  ],
+};
+
+// Dated log of what changed in national politics. Newest first. Every entry needs a source.
+export const log: { date: string; text: string; src: string; href?: string }[] = [
+  { date: '2026-12-03', text: 'Ustavno sodišče je do končne odločitve zadržalo določbo zakona o prikritih vojnih grobiščih, ki za kraj pokopa žrtev določa ljubljanske Žale (sklep U-I-146/26, 5 : 2). Zahtevo je vložila Mestna občina Ljubljana.', src: 'https://www.us-rs.si/sl/zadeve-in-odlocitve/odlocitve/u-i-14626' },
+  { date: '2026-11-29', text: 'Drugi krog lokalnih volitev v 45 občinah. V Ljubljani je Luka Mesec premagal Zorana Jankovića, župana od leta 2006.', src: 'https://volitve.dvk-rs.si/lv2026', href: '/lokalne-volitve-2026/' },
+  { date: '2026-11-27', text: 'Robert Golob (Svoboda) je napovedal interpelacijo ministra za zdravje Tadeja Ostrca, ker je ta ustavil širitev Onkološkega inštituta. Ostrc je odstop zavrnil in 30. novembra z inštitutom podpisal dogovor o dveh modularnih objektih do jeseni 2027. Vložitve interpelacije do 4. decembra nismo mogli potrditi.', src: 'https://www.rtvslo.si/slovenija/golob-zaradi-onkologije-napoveduje-interpelacijo-zoper-ostrca-kako-se-bo-odzval-minister/801498' },
+  { date: '2026-11-20', text: 'Državni zbor je sprejel proračuna za leti 2027 (47 za, 33 proti) in 2028 (45 za, 34 proti). Za 2027: prihodki 17 milijard evrov, odhodki 19,4 milijarde, primanjkljaj 2,3 milijarde evrov ali 2,9 % BDP.', src: 'https://www.gov.si/novice/2026-11-20-drzavni-zbor-sprejel-drzavna-proracuna-za-prihodnji-dve-leti/' },
+  { date: '2026-11-20', text: 'Državni zbor je potrdil sestavo štirih preiskovalnih komisij, odrejenih oktobra: dve sta zahtevali Svoboda in Levica (financiranje strank, vpliv podjetja Black Cube na volitve), dve stranke koalicije in Resni.ca (Sova in policija v zadevi Black Cube, energetika in nevladne organizacije).', src: 'https://siol.net/novice/slovenija/dz-potrdil-sestavo-vec-preiskovalnih-komisij-706839' },
+  { date: '2026-11-19', text: 'Katja Kokot in Aleksander Štorek sta izstopila iz poslanske skupine Resni.ca. Skupina ima zdaj tri člane, kar je najmanjše mogoče število.', src: 'https://www.rtvslo.si/slovenija/kokot-in-storek-zapustila-poslansko-skupino-resni-ce-nesoglasja-se-vlecejo-ze-vec-kot-leto-dni/800593' },
+  { date: '2026-11-17', text: 'Zunanji minister Tone Kajzer je prestal interpelacijo, prvo v mandatu te vlade: za razrešitev je glasovalo 30 poslancev, proti 47. Vložile so jo SD, Svoboda in Levica.', src: 'https://www.rtvslo.si/slovenija/kajzer-prestal-interpelacijo-in-ostaja-zunanji-minister/800345' },
+  { date: '2026-11-15', text: 'Prvi krog lokalnih volitev v 212 občinah. Udeležba je bila 54,01 %, leta 2022 pa 47,64 %.', src: 'https://volitve.dvk-rs.si/lv2026', href: '/lokalne-volitve-2026/' },
+];
 
 export const endings = { vol: 'Volitve', ods: 'Odstop', nez: 'Konstruktivna nezaupnica', zau: 'Izgubljena zaupnica', ost: 'Drugo', cur: 'Trenutna vlada' } as const;
 
@@ -75,7 +106,7 @@ export const governments: [string, string, keyof typeof endings, string][] = [
   ['2018–2020', 'Marjan Šarec', 'ods', 'Predsednik vlade je odstopil; nova koalicija je nastala brez volitev.'],
   ['2020–2022', 'Janez Janša (III)', 'vol', 'Redne volitve.'],
   ['2022–2026', 'Robert Golob', 'vol', 'Redne volitve 22. marca 2026. Vlada je delovala do 4. junija 2026.'],
-  ['2026–', 'Janez Janša (IV)', 'cur', 'Izvoljen 22. maja 2026 s 51 glasovi; vlada imenovana 4. junija 2026. Koalicija SDS, NSi-SLS-Fokus in Demokrati, s podporo Resni.ce.'],
+  ['2026–', 'Janez Janša (IV)', 'cur', 'Izvoljen 22. maja 2026 s 51 glasovi; vlada imenovana 4. junija 2026. Koalicija SDS, NSi-SLS-Fokus in Demokrati (43 poslancev), s podporo Resni.ce. Novembra 2026 je prestala prvo interpelacijo ministra.'],
 ];
 
 export const glossary: [string, string, string][] = [

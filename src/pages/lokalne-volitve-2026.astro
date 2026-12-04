@@ -2,78 +2,162 @@
 import Base from '../layouts/Base.astro';
 import l from '../data/lokalne-2026.json';
 import { fmtDate } from '../data/site';
-const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'vir'; } };
+import { host, num } from '../data/referendumi';
+const r = l.results;
+const maxMayors = Math.max(...r.mayors_by.map((m) => m.r1 + m.r2));
+const maxPct = Math.max(...r.councils.map((c) => c.pct));
+const p = (n: number) => n.toLocaleString('sl-SI', { minimumFractionDigits: 2 }) + ' %';
 ---
-<Base title="Lokalne volitve 2026" description="Kdaj, kaj in kako volimo na lokalnih volitvah 15. novembra 2026.">
-  <article class="section">
-    <div class="wrap">
-      <p class="label">Volitve · {fmtDate(l.round1)}</p>
+<Base title="Lokalne volitve 2026" description="Izidi lokalnih volitev 15. in 29. novembra 2026: udeležba, župani mestnih občin, izidi po predlagateljih in pravila.">
+  <article class="wrap page">
+    <header class="page-head">
+      <p class="kicker">Volitve · {fmtDate(l.round1)} in {fmtDate(l.round2)}</p>
       <h1>Lokalne volitve 2026</h1>
-      <p class="dek narrow">V {l.municipalities} občinah volimo župane in občinske svetnike. Kdo lahko voli, kaj je novega in kako glasovati, če na dan volitev ne moreš na volišče.</p>
+      <p class="lede">{r.summary}</p>
+    </header>
 
-      <dl class="dates">
-        <div><dt class="label">Prvi krog</dt><dd>{fmtDate(l.round1)}</dd></div>
-        {l.round2 && <div><dt class="label">Drugi krog za župane</dt><dd>{fmtDate(l.round2)}</dd></div>}
-        <div><dt class="label">Občin</dt><dd class="num">{l.municipalities}</dd></div>
-      </dl>
+    <dl class="figs">
+      {r.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}<small>{f.note} <a class="src" href={f.src} target="_blank" rel="noopener">DVK</a></small></dd></div>)}
+    </dl>
+    <p class="small status">{r.status} <a class="src" href={r.status_src} target="_blank" rel="noopener">Rokovnik DVK</a></p>
 
-      <div class="cols">
-        <section>
-          <h2>Kaj volimo</h2>
-          <ul class="list">{l.elected.map((e) => <li>{e}</li>)}</ul>
+    <section class="block">
+      <div class="block-head"><h2>Župani mestnih občin</h2><span class="small">12 mestnih občin po abecedi</span></div>
+      <div class="scroll">
+        <table class="data cities">
+          <thead><tr><th>Občina</th><th>Izvoljen ali izvoljena</th><th>Predlagatelj</th><th>Krog</th><th class="r">Delež</th></tr></thead>
+          <tbody>
+            {r.cities.map((c) => (
+              <tr>
+                <td class="nowrap"><strong>{c.city}</strong></td>
+                <td class="nowrap">{c.mayor}</td>
+                <td class="small">{c.by}</td>
+                <td class="nowrap">{c.round}.</td>
+                <td class="r nowrap">{c.pct == null ? c.note : p(c.pct)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="src cap">{r.cities_note} Vir: {r.cities_src.map((u, i) => <>{i > 0 && ', '}<a href={u} target="_blank" rel="noopener">{host(u)}</a></>)}</p>
+    </section>
 
-          <h2 class="sec">Kdo lahko voli</h2>
-          <p class="body">{l.who_can_vote}</p>
+    <section class="block">
+      <div class="two">
+        <div>
+          <div class="block-head"><h2>Kdo je predlagal izvoljene župane</h2></div>
+          <ul class="bars">
+            {r.mayors_by.map((m) => (
+              <li>
+                <span class="name">{m.by}</span>
+                <span class="track"><i style={`width:${((m.r1 + m.r2) / maxMayors) * 100}%`}></i></span>
+                <span class="val">{m.r1 + m.r2}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="src cap">{r.mayors_note} <a href={r.mayors_src} target="_blank" rel="noopener">Vir: DVK</a></p>
+        </div>
+        <div>
+          <div class="block-head"><h2>Glasovi za občinske svete</h2></div>
+          <ul class="bars">
+            {r.councils.map((c) => (
+              <li>
+                <span class="name">{c.list}</span>
+                <span class="track"><i style={`width:${(c.pct / maxPct) * 100}%`}></i></span>
+                <span class="val">{p(c.pct)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="src cap">{r.councils_note} <a href={r.councils_src} target="_blank" rel="noopener">Vir: DVK</a></p>
+        </div>
+      </div>
+    </section>
 
-          <h2 class="sec">Kaj je novega: volilna pravica tujcev</h2>
-          <p class="body">{l.foreigners_change.law}</p>
-          <p class="body">{l.foreigners_change.court_status}</p>
-          <p class="small">
-            Velja od {fmtDate(l.foreigners_change.in_force)} ·
-            <a href={l.foreigners_change.src} target="_blank" rel="noopener">{host(l.foreigners_change.src)}</a>
-            {l.foreigners_change.src_more.map((u) => <> · <a href={u} target="_blank" rel="noopener">{host(u)}</a></>)}
-          </p>
-          <p class="small"><a href="/referendumi/volilna-pravica-tujcev-2026/">Posvetovalni referendum o tej temi</a></p>
-        </section>
-
+    <section class="block">
+      <div class="split">
+        <div>
+          <div class="block-head"><h2>Kaj je izstopalo</h2></div>
+          <ul class="rows top0">
+            {r.notable.map((f) => <li><p>{f.fact}</p><a class="src" href={f.src} target="_blank" rel="noopener">{host(f.src)}</a></li>)}
+          </ul>
+        </div>
         <aside>
-          <h2>Kako glasovati</h2>
-          <ol class="how">
-            {l.how_to_vote.map((h) => <li><p>{h.point}</p><a class="small" href={h.src} target="_blank" rel="noopener">{host(h.src)}</a></li>)}
-          </ol>
+          <div class="block-head"><h2>Kaj sledi</h2></div>
+          <ul class="rows top0">
+            {r.next.map((f) => <li><p class="small">{f.fact}</p><a class="src" href={f.src} target="_blank" rel="noopener">{host(f.src)}</a></li>)}
+          </ul>
         </aside>
       </div>
+    </section>
 
-      <h2 class="sec">Dobro je vedeti</h2>
-      <ul class="facts">
-        {l.facts.map((f) => <li><p>{f.fact}</p><a class="small" href={f.src} target="_blank" rel="noopener">{host(f.src)}</a></li>)}
-      </ul>
+    <section class="block">
+      <div class="block-head"><h2>Novost teh volitev: volilna pravica tujcev</h2></div>
+      <div class="measure">
+        <p>{l.foreigners_change.law}</p>
+        <p>{l.foreigners_change.court_status}</p>
+        <p class="src">
+          Velja od {fmtDate(l.foreigners_change.in_force)} ·
+          <a href={l.foreigners_change.src} target="_blank" rel="noopener">{host(l.foreigners_change.src)}</a>
+          {l.foreigners_change.src_more.map((u) => <> · <a href={u} target="_blank" rel="noopener">{host(u)}</a></>)}
+        </p>
+        <p><a class="more" href="/referendumi/volilna-pravica-tujcev-2026/">Posvetovalni referendum o tej temi</a></p>
+      </div>
+    </section>
 
-      <h2 class="sec">Viri</h2>
-      <ul class="src small">{l.src.map((s) => <li><a href={s} target="_blank" rel="noopener">{s}</a></li>)}</ul>
-    </div>
+    <section class="block">
+      <div class="block-head"><h2>Pravila, po katerih smo volili</h2></div>
+      <div class="split">
+        <div>
+          <h3>Kaj smo volili</h3>
+          <ul class="plain">{l.elected.map((e) => <li>{e}</li>)}</ul>
+          <h3>Kdo je lahko volil</h3>
+          <p class="measure">{l.who_can_vote}</p>
+          <h3>Dobro je vedeti</h3>
+          <ul class="rows">
+            {l.facts.map((f) => <li><p>{f.fact}</p><a class="src" href={f.src} target="_blank" rel="noopener">{host(f.src)}</a></li>)}
+          </ul>
+        </div>
+        <aside>
+          <h3>Kako se je glasovalo</h3>
+          <ul class="rows">
+            {l.how_to_vote.map((h) => <li><p class="small">{h.point}</p><a class="src" href={h.src} target="_blank" rel="noopener">{host(h.src)}</a></li>)}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Česa nismo mogli preveriti</h2></div>
+      <ul class="plain small measure">{r.unverified.map((u) => <li>{u}</li>)}</ul>
+      <h3 class="srch">Viri</h3>
+      <ul class="links">{l.src.map((s) => <li><a href={s} target="_blank" rel="noopener">{s.replace(/^https?:\/\/(www\.)?/, '')}</a></li>)}</ul>
+    </section>
   </article>
 </Base>
 
 <style>
-  .dates { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0 48px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
-  .dates div { padding: 14px 16px 14px 0; }
-  .dates dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
-  .cols { display: grid; grid-template-columns: 1fr 360px; gap: 56px; align-items: start; }
-  h2 { margin-bottom: 14px; }
-  .sec { margin-top: 48px; }
-  .list { padding-left: 1.1em; margin: 0; font-family: var(--serif); font-size: 1.12rem; }
-  .list li { margin-bottom: 8px; }
-  .body { font-family: var(--serif); font-size: 1.12rem; max-width: var(--measure); }
-  .how, .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-  .how li, .facts li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  .how p, .facts p { margin: 0 0 4px; }
-  .how a, .facts a { color: var(--ink-3); }
-  .facts { max-width: 820px; }
-  .facts p { font-family: var(--serif); font-size: 1.08rem; }
-  .src { padding-left: 1.1em; word-break: break-all; }
-  @media (max-width: 860px) {
-    .cols { grid-template-columns: 1fr; gap: 32px; }
-    .dates { grid-template-columns: 1fr 1fr; }
+  .figs { grid-template-columns: repeat(4, 1fr); }
+  .status { margin-top: 16px; max-width: 52rem; }
+  .scroll { overflow-x: auto; margin-top: -8px; }
+  .cities { min-width: 680px; }
+  .cap { margin: 14px 0 0; max-width: 46rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .bars { list-style: none; margin: -12px 0 0; padding: 0; }
+  .bars li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 62px; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .bars .track { height: 10px; background: var(--well); }
+  .bars .track i { display: block; height: 100%; background: var(--ink); min-width: 2px; }
+  .bars .val { text-align: right; font-weight: 700; white-space: nowrap; }
+  .top0 { border-top: 0; margin-top: -24px; }
+  .rows p { margin: 0 0 2px; }
+  h3 { margin: 36px 0 12px; }
+  .split h3:first-child { margin-top: 0; }
+  .srch { margin-top: 40px; }
+  @media (max-width: 900px) {
+    .figs { grid-template-columns: 1fr 1fr; }
+    .two { grid-template-columns: 1fr; gap: 52px; }
+  }
+  @media (max-width: 520px) {
+    .figs { grid-template-columns: 1fr; }
+    .bars li { grid-template-columns: minmax(0, 1fr) 60px 56px; }
   }
 </style>
